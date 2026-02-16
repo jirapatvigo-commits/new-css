@@ -1,0 +1,94 @@
+/* ===== Reset & Layout ===== */
+body {
+    background: linear-gradient(135deg, #f8f6f4, #efeae6);
+    font-family: 'Prompt', sans-serif;
+    transition: 0.3s ease;
+    color: #000;
+    margin: 0;
+}
+
+/* ===== จำกัดความกว้างหน้าจอให้อยู่ตรงกลาง ===== */
+.main-container {
+    max-width: 1280px;   /* ความกว้างสูงสุด */
+    margin: 50px auto;   /* จัดกลาง + เว้นบนล่าง */
+    padding: 0 30px;     /* เว้นซ้ายขวาเข้ามา */
+}
+
+/* ===== Dark Mode ===== */
+body.dark-mode {
+    background: #121212;
+    color: #000;
+}
+
+body.dark-mode .card {
+    background: rgba(255,255,255,0.9);
+    color: #000;
+}
+
+/* ===== Glass Card ===== */
+.card {
+    border: none;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    color: #000;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* ===== KPI Gradient Cards ===== */
+.stat-card {
+    background: linear-gradient(135deg, #d6b8a5, #b89a87);
+    color: #000;
+}
+
+.order-card {
+    background: linear-gradient(135deg, #dfc298, #d1a056);
+    color: #000;
+}
+
+/* ===== บังคับตัวหนังสือในการ์ด KPI ให้เป็นสีดำ ===== */
+.stat-card *,
+.order-card * {
+    color: #000 !important;
+}
+
+/* ===== KPI Number Style ===== */
+.h5 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* ===== Card Header ===== */
+.card-header {
+    border-radius: 20px 20px 0 0 !important;
+    font-weight: 600;
+    color: #000 !important;
+    background: transparent;
+}
+
+/* ===== Chart ===== */
+.chart-container {
+    position: relative;
+    height: 320px;
+}
+
+/* ===== Top Products ===== */
+#topProductsList div {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-weight: 500;
+    color: #000;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .main-container {
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+}

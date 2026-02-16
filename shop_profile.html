@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตั้งค่าร้านค้า - Seller Panel</title>
+    <link rel="stylesheet" href="../seller_panel/css/dashboard.css"> 
+    <link rel="stylesheet" href="../seller_panel/css/shop_profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+     <style>
+        /* สไตล์เพิ่มเติมสำหรับระบบแจ้งเตือนและ Layout */
+        .noti-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .noti-link {
+            font-size: 20px;
+            text-decoration: none;
+            position: relative;
+            cursor: pointer;
+            padding: 0 15px;
+        }
+
+        .badge {
+            position: absolute;
+            top: -2px;
+            right: 5px;
+            background-color: #ff4757;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 10px;
+            font-family: sans-serif;
+            font-weight: bold;
+            border: 2px solid #fff;
+        }
+
+        .noti-dropdown {
+            display: none; 
+            position: absolute;
+            right: 10px;
+            top: 50px;
+            width: 300px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 1000;
+            border: 1px solid #ddd;
+        }
+
+        .noti-header {
+            padding: 12px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            font-weight: bold;
+            color: #333;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .noti-list {
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .noti-item {
+            padding: 12px;
+            border-bottom: 1px solid #f1f1f1;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: left;
+            display: block;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .noti-item:hover { background-color: #f1f2f6; }
+        .noti-item.unread { background-color: #e3f2fd; }
+        .noti-item strong { display: block; color: #2c3e50; font-size: 14px; }
+        .noti-item p { margin: 5px 0; font-size: 13px; color: #666; }
+        .noti-item small { color: #999; font-size: 11px; }
+
+        .empty-noti { padding: 20px; text-align: center; color: #999; }
+        
+        /* สไตล์สำหรับชื่อร้านใน Navbar */
+        .profile-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .nav-shop-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #3e342d;
+            max-width: 150px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .profile-link:hover .nav-shop-name {
+            color: #b89a87;
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-menu">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">SELLER PANEL</div>
+            </div>
+
+            <div class="nav-center">
+                <a href="dashboard.html">จัดการสินค้า</a>
+                <a href="orders.html">จัดการคำสั่งซื้อ</a>
+                <a href="booking.html" class="btn-booking-nav">
+                    <i class="fas fa-map-marker-alt"></i> จองพื้นที่ร้านค้า
+                </a>
+                <a href="analytics.html">วิเคราะห์การขาย</a>
+            </div>
+
+            <div class="nav-right">
+
+            <div class="noti-container">
+                <a href="javascript:void(0)" onclick="toggleNoti()" class="noti-link">
+                    <img src="assets/images/notification.png" alt="Notification">
+                    <span id="notiCount" class="badge" style="display:none;">0</span>
+                </a>
+            </div>
+
+            <!-- Active Profile Tab -->
+            <a href="shop_profile.html" class="profile-link active-nav">
+                <span id="navShopName" class="nav-shop-name">กำลังโหลด...</span>
+                <div class="icon-btn">
+                    <img src="assets/images/person.png" alt="Profile">
+                </div>
+            </a>
+
+            <a href="#" onclick="logout()" class="icon-btn logout-btn">
+                <img src="assets/images/logout.png" alt="Logout">
+            </a>
+
+        </div>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <h2 class="pixel-text">โปรไฟล์ร้านค้า</h2>
+        <hr>
+        
+        <form id="shopProfileForm">
+            <div class="preview-container">
+                <img id="profilePreview" src="../assets/images/default-shop.png" class="preview-img">
+                <br>
+                <input type="file" id="shopImage" name="profile_image" accept="image/*">
+                <p id="editPhotoHint" style="display:none; color: #7f8c8d; font-size: 0.9em;">คลิกเพื่อเปลี่ยนรูปโลโก้</p>
+            </div>
+
+            <div class="form-group">
+                <label>ชื่อร้านค้า</label>
+                <input type="text" id="shopName" name="shop_name" required disabled>
+            </div>
+
+            <div class="form-group">
+                <label>เบอร์โทรศัพท์</label>
+                <input type="text" id="shopPhone" name="phone_number" disabled>
+            </div>
+
+            <div class="form-group">
+                <label>ที่อยู่</label>
+                <textarea id="shopAddress" name="address" rows="2" disabled></textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div class="form-group" style="flex: 1;">
+                    <label>จังหวัด</label>
+                    <input type="text" id="shopCity" name="city" disabled>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>รหัสไปรษณีย์</label>
+                    <input type="text" id="shopPostalCode" name="postal_code" disabled>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>รายละเอียดร้านค้า</label>
+                <textarea id="shopDescription" name="description" rows="4" disabled></textarea>
+            </div>
+
+            <div id="actionButtons" style="margin-top: 20px;">
+                <button type="button" id="btnEdit" onclick="toggleEditMode(true)" class="btn-edit">แก้ไขโปรไฟล์</button>
+                <button type="submit" id="btnSave" class="btn-save">บันทึกข้อมูล</button>
+                <button type="button" id="btnCancel" onclick="toggleEditMode(false)" class="btn-cancel">ยกเลิก</button>
+            </div>
+            
+            <p id="profileMessage" style="margin-top: 10px; font-weight: bold;"></p>
+        </form>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // เมื่อเปิดหน้าเว็บครั้งแรก
+        window.onload = function() {
+            if (typeof checkAuth === "function") checkAuth();
+            if (typeof loadShopProfile === "function") {
+                loadShopProfile(); // โหลดข้อมูลมาโชว์ (View Mode)
+            }
+        };
+
+        // ฟังก์ชันสลับโหมด แก้ไข / ดูอย่างเดียว
+        function toggleEditMode(isEdit) {
+            const form = document.getElementById('shopProfileForm');
+            const inputs = form.querySelectorAll('input, textarea');
+            const btnEdit = document.getElementById('btnEdit');
+            const btnSave = document.getElementById('btnSave');
+            const btnCancel = document.getElementById('btnCancel');
+            const shopImage = document.getElementById('shopImage');
+            const photoHint = document.getElementById('editPhotoHint');
+
+            inputs.forEach(input => {
+                if (input.id !== 'shopImage') {
+                    input.disabled = !isEdit;
+                }
+            });
+
+            if (isEdit) {
+                btnEdit.style.display = 'none';
+                btnSave.style.display = 'inline-block';
+                btnCancel.style.display = 'inline-block';
+                shopImage.style.display = 'inline-block';
+                photoHint.style.display = 'block';
+            } else {
+                btnEdit.style.display = 'inline-block';
+                btnSave.style.display = 'none';
+                btnCancel.style.display = 'none';
+                shopImage.style.display = 'none';
+                photoHint.style.display = 'none';
+                // ถ้ากดยกเลิก ให้โหลดข้อมูลเดิมกลับมา
+                loadShopProfile();
+            }
+        }
+
+        // Preview รูปภาพเมื่อเลือกไฟล์
+        document.getElementById('shopImage').onchange = evt => {
+            const [file] = document.getElementById('shopImage').files;
+            if (file) {
+                document.getElementById('profilePreview').src = URL.createObjectURL(file);
+            }
+        };
+
+        // Submit สำเร็จ ให้กลับไปโหมด View
+        const originalSetupListener = setupShopProfileListener;
+        if (typeof originalSetupListener === "function") {
+    
+        }
+    </script>
+</body>
+</html>

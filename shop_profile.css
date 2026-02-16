@@ -1,0 +1,138 @@
+/* เว้นระยะจาก Navbar */
+.profile-container {
+    max-width: 650px;   /* จาก 900px → 650px */
+    margin: 100px auto 40px auto;
+    padding: 30px 35px; /* เพิ่ม padding ด้านข้างนิดหน่อย */
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+
+/* ซ่อน input file */
+#shopImage {
+    display: none;
+}
+
+/* ทำให้รูปกดได้ตอน edit */
+.preview-img.editable {
+    cursor: pointer;
+    border: 3px solid #b89a87;
+    transition: 0.2s ease;
+}
+
+.preview-img.editable:hover {
+    transform: scale(1.05);
+}
+
+/* ===== Form ===== */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f5f6f7;
+    cursor: not-allowed;
+    transition: 0.2s ease;
+    font-size: 14px;
+}
+
+/* เมื่อแก้ไข */
+.form-group input:enabled,
+.form-group textarea:enabled {
+    background-color: #fff;
+    cursor: text;
+    border: 1px solid #b89a87;
+    box-shadow: 0 0 0 2px rgba(184,154,135,0.1);
+}
+
+/* ===== รูปโปรไฟล์ ===== */
+.preview-container {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.preview-img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #eee;
+    transition: 0.3s ease;
+}
+
+/* ===== ปุ่ม ===== */
+.btn-edit,
+.btn-save,
+.btn-cancel {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-edit {
+    background: #b89a87;
+    color: white;
+}
+
+.btn-save {
+    background: #28a745;
+    color: white;
+    display: none;
+}
+
+.btn-cancel {
+    background: #e74c3c;
+    color: white;
+    display: none;
+    margin-left: 10px;
+}
+
+.btn-edit:hover { opacity: 0.9; }
+.btn-save:hover { opacity: 0.9; }
+.btn-cancel:hover { opacity: 0.9; }
+
+/* ===== Navbar Highlight ===== */
+.top-menu a {
+    position: relative;
+    padding: 8px 14px;
+    text-decoration: none;
+    color: #3e342d;
+    transition: 0.2s ease;
+}
+
+.top-menu a:hover {
+    color: #b89a87;
+}
+
+/* active tab */
+.top-menu a.active-nav {
+    color: #b89a87;
+    font-weight: 600;
+}
+
+.top-menu a.active-nav::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #b89a87;
+    border-radius: 3px;
+}
